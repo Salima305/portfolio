@@ -1,218 +1,111 @@
-/**
-* Template Name: Append
-* Template URL: https://bootstrapmade.com/append-bootstrap-website-template/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
+// Small scripts for the page. The page still works if this file does not load.
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-(function() {
-  "use strict";
-
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
-  function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+// ---------- 1. Phone menu: close it after a tap ----------
+const menu = document.querySelector("#menu");
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a") && menu.classList.contains("show")) {
+    bootstrap.Collapse.getOrCreateInstance(menu).hide();
   }
+});
 
-  document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
+// ---------- 2. Highlight the section on screen in the menu ----------
+const navbar = document.querySelector(".navbar");
+const links = [...document.querySelectorAll(".navbar-nav .nav-link")];
+const sections = links.map((link) => document.querySelector(link.hash));
 
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
-
+function markSection() {
+  navbar.classList.toggle("scrolled", scrollY > 10);
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let current = -1;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top < innerHeight * 0.4) current = i;
   });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
+  if (atEnd) current = sections.length - 1;
+  links.forEach((link, i) => {
+    link.classList.toggle("active", i === current);
+    if (i === current) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
   });
+}
 
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
+// ---------- 3. Slide each project title a little while scrolling ----------
+const projects = [...document.querySelectorAll(".project")];
+function slideTitles() {
+  if (calm) return;
+  projects.forEach((project) => {
+    const box = project.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) return;
+    const middle = (box.top + box.height / 2 - innerHeight / 2) / innerHeight;  // -1 to 1
+    const direction = project.classList.contains("flip") ? -1 : 1;
+    const distance = innerWidth < 768 ? 0 : innerWidth * 0.035;
+    project.style.setProperty("--shift", `${(middle * distance * direction).toFixed(1)}px`);
+  });
+}
+
+let waiting = false;
+function onScroll() {
+  if (waiting) return;          // run at most once per frame
+  waiting = true;
+  requestAnimationFrame(() => { markSection(); slideTitles(); waiting = false; });
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
+
+// ---------- 4. Fade sections in once ----------
+if (!calm && "IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      entry.target.classList.remove("waiting");
+      watcher.unobserve(entry.target);
     });
-  }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".project, .reveal").forEach((item) => {
+    if (item.getBoundingClientRect().top > innerHeight) item.classList.add("waiting");
+    watcher.observe(item);
+  });
+}
 
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+// ---------- 5. Copy the email address ----------
+const copy = document.querySelector("#copy");
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("salimasalu305@gmail.com");
+      copy.textContent = "Address copied";
+    } catch {
+      copy.textContent = "Please copy it from above";
     }
-  }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    setTimeout(() => { copy.textContent = "Copy address"; }, 2500);
   });
+}
 
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
-
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
+// ---------- 6. The small owl in Contact looks at the cursor ----------
+const pupils = document.querySelectorAll(".peek .pupil");
+if (!calm) {
+  addEventListener("pointermove", (event) => {
+    pupils.forEach((pupil) => {
+      const eye = pupil.previousElementSibling.getBoundingClientRect();
+      const x = event.clientX - (eye.left + eye.width / 2);
+      const y = event.clientY - (eye.top + eye.height / 2);
+      const far = Math.hypot(x, y) || 1;
+      const reach = Math.min(16, far / 12);
+      pupil.setAttribute("transform", `translate(${(x / far) * reach} ${(y / far) * reach})`);
     });
-  }
-  window.addEventListener('load', aosInit);
+  }, { passive: true });
+}
 
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
-
-  /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
-
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
-    });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
-  });
-
-  /**
-   * Frequently Asked Questions Toggle
-   */
-  document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
-    });
-  });
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
-  }
-
-  window.addEventListener("load", initSwiper);
-
-  /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
+// ---------- 7. Load the 3D owl last. If it fails, the picture stays. ----------
+if (!calm) {
+  addEventListener("load", async () => {
+    try {
+      const owl = document.querySelector("#owl");
+      const { startOwl } = await import("./owl.js");
+      startOwl(owl.querySelector("canvas"), () => owl.classList.add("ready"));
+    } catch (error) {
+      console.warn("The 3D owl could not start, so the picture is shown.", error);
     }
   });
-
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
-      }
-    })
-  }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
-
-})();
+}

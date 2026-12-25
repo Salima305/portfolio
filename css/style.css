@@ -1,0 +1,153 @@
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Big Shoulders"; src: url("../fonts/big-shoulders.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* ---------- Colours and shared values ---------- */
+:root {
+  --ink: #0a1216;        /* page background */
+  --paper: #ecefea;      /* main text */
+  --muted: #a9b6b8;      /* quieter text */
+  --amber: #f5ae45;      /* the one accent colour */
+  --line: #26363f;
+  --gutter: clamp(20px, 4vw, 72px);
+  --display: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--ink);
+  --bs-body-color: var(--paper);
+  --bs-body-font-family: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+html { scroll-padding-top: 76px; }
+body { font-size: 1.125rem; line-height: 1.55; overflow-x: clip; }
+.gutter { padding-inline: var(--gutter); }
+section { padding-block: clamp(64px, 9vw, 136px); }
+
+h1, h2, .title, .credits dd, .statement, .email { font-family: var(--display); }
+h1, h2, .title { font-weight: 800; line-height: .84; text-transform: uppercase; margin: 0; }
+h2 { font-size: clamp(4rem, 11vw, 10rem); margin-bottom: clamp(28px, 4vw, 60px); }
+
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+.skip-link { position: fixed; top: -80px; left: 16px; z-index: 2000; background: var(--amber); color: var(--ink); padding: 12px 20px; font-weight: 700; }
+.skip-link:focus { top: 12px; }
+
+/* ---------- Buttons ---------- */
+.btn { --bs-btn-border-radius: 0; --bs-btn-padding-x: 1.6rem; --bs-btn-padding-y: .8rem; --bs-btn-font-weight: 700; --bs-btn-font-size: 1.0625rem; --bs-btn-border-width: 2px; margin: 0 .5rem .6rem 0; }
+.btn-amber { --bs-btn-bg: var(--amber); --bs-btn-color: var(--ink); --bs-btn-border-color: var(--amber); --bs-btn-hover-bg: var(--paper); --bs-btn-hover-color: var(--ink); --bs-btn-hover-border-color: var(--paper); --bs-btn-active-bg: var(--paper); --bs-btn-active-color: var(--ink); }
+.btn-line { --bs-btn-color: var(--paper); --bs-btn-border-color: var(--paper); --bs-btn-hover-bg: var(--paper); --bs-btn-hover-color: var(--ink); --bs-btn-active-bg: var(--paper); --bs-btn-active-color: var(--ink); }
+.btn-ink { --bs-btn-bg: var(--ink); --bs-btn-color: #fff; --bs-btn-border-color: var(--ink); --bs-btn-hover-bg: #22343c; --bs-btn-hover-color: #fff; --bs-btn-hover-border-color: #22343c; --bs-btn-active-bg: var(--ink); --bs-btn-active-color: #fff; }
+.btn-ink-line { --bs-btn-color: var(--ink); --bs-btn-border-color: var(--ink); --bs-btn-hover-bg: var(--ink); --bs-btn-hover-color: #fff; --bs-btn-active-bg: var(--ink); --bs-btn-active-color: #fff; }
+
+/* ---------- Navigation ---------- */
+.navbar { background: var(--ink); padding-block: 14px; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.navbar.scrolled { border-color: var(--line); }
+.navbar .container-fluid { padding-inline: var(--gutter); }
+.navbar-brand { font-weight: 700; font-size: 1.2rem; }
+.navbar-toggler { border: 2px solid var(--muted); border-radius: 0; padding: 8px 10px; }
+.navbar-nav .nav-link { color: var(--paper); font-weight: 500; padding: 10px 0; margin-inline-start: 32px; position: relative; }
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: var(--amber); }
+.navbar-nav .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.navbar-nav .nav-link.active::after { transform: scaleX(1); }
+
+/* ---------- Intro ---------- */
+/* --name is the size of the big letters. The owl is measured from it, so they always line up. */
+.intro { --name: min(28.6vw, (100svh - 140px) / 1.7); min-height: 100svh; padding-block: 104px 3.5vw; position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.intro-text { max-width: 36%; position: relative; z-index: 2; }
+.lead-line { font-size: clamp(1.3rem, 1.95vw, 2rem); line-height: 1.32; margin-bottom: 1.6rem; }
+.stage { position: relative; width: max-content; margin-inline-start: -.02em; }
+h1 { font-size: var(--name); line-height: .8; white-space: nowrap; user-select: none; }
+h1 span { display: inline-block; }
+.owl { position: absolute; z-index: 1; width: calc(var(--name) * 1.12); aspect-ratio: 1; left: 57%; bottom: calc(var(--name) * .705); transform: translateX(-50%); }
+.owl img, .owl canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.owl canvas { opacity: 0; }
+.owl.ready canvas { opacity: 1; }
+.owl.ready img { visibility: hidden; }
+
+.quick-links { list-style: none; padding: 0; margin: 0; position: absolute; z-index: 2; top: 108px; right: var(--gutter); width: 24%; }
+.quick-links a { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 1.2rem; transition: color .2s, border-color .2s; }
+.quick-links span { font-weight: 500; font-size: 1rem; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.quick-links a:hover, .quick-links a:hover span { color: var(--amber); border-color: var(--amber); }
+
+/* ---------- Projects ---------- */
+/* Each title is written twice in the same place: once behind the image in off-white,
+   and once inside the image in --on-image. So the letters change colour at the edge. */
+#projects { padding-bottom: 0; }
+.project { --title-x: 43vw; --title-y: 4.5vw; --frame-x: 0vw; --shift: 0px; position: relative; display: grid; grid-template-columns: 62vw minmax(0, 1fr); margin-bottom: clamp(72px, 9vw, 140px); }
+.project .title { position: absolute; left: var(--title-x); top: var(--title-y); font-size: 10vw; white-space: nowrap; transform: translateX(var(--shift)); color: var(--paper); }
+.frame { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--line); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.frame:hover img { transform: scale(1.025); }
+.frame .title { left: calc(var(--title-x) - var(--frame-x)); color: var(--on-image); }
+.info { align-self: end; padding: 16vw var(--gutter) 0 clamp(24px, 3.4vw, 56px); }
+.info p { font-size: clamp(1.0625rem, 1.4vw, 1.35rem); }
+.info .tech { color: var(--muted); font-size: 1.0625rem; margin-bottom: 1.5rem; }
+.flip { --title-x: var(--gutter); --frame-x: 38vw; grid-template-columns: minmax(0, 1fr) 62vw; }
+.flip .frame { grid-column: 2; grid-row: 1; }
+.flip .info { grid-column: 1; grid-row: 1; padding: 16vw clamp(24px, 3.4vw, 56px) 0 var(--gutter); }
+
+/* ---------- Skills ---------- */
+.credits { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; column-gap: clamp(20px, 3vw, 48px); row-gap: clamp(22px, 3vw, 44px); margin: 0; }
+.credits dt { text-align: right; color: var(--amber); font-weight: 600; font-size: clamp(1.0625rem, 1.5vw, 1.35rem); padding-top: .35em; }
+.credits dd { margin: 0; font-weight: 700; font-size: clamp(1.8rem, 4.2vw, 4rem); line-height: 1.08; text-wrap: balance; }
+
+/* ---------- About ---------- */
+#about { border-top: 1px solid var(--line); }
+#about h2 { margin: 0; }
+.statement { font-weight: 600; font-size: clamp(2rem, 4.6vw, 4.4rem); line-height: 1.08; margin: 0; text-wrap: balance; }
+
+/* ---------- Contact ---------- */
+#contact { background: var(--amber); color: var(--ink); position: relative; padding-bottom: clamp(170px, 17vw, 250px); overflow: hidden; }
+#contact :focus-visible { outline-color: var(--ink); }
+.email { display: inline-block; color: var(--ink); font-weight: 700; font-size: clamp(2rem, 7.4vw, 7.4rem); line-height: 1.05; text-decoration-thickness: .05em; text-underline-offset: .12em; margin-bottom: clamp(24px, 3vw, 44px); }
+.email:hover { text-decoration-thickness: .1em; }
+.peek { position: absolute; bottom: 0; right: var(--gutter); width: clamp(210px, 25vw, 370px); display: block; }
+
+/* ---------- Tablets ---------- */
+@media (max-width: 991.98px) {
+  .intro-text { max-width: 46%; }
+  .quick-links { width: 34%; }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .owl { width: calc(var(--name) * 1.9); bottom: calc(var(--name) * .65); }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767.98px) {
+  .navbar-nav { padding-block: 12px; }
+  .navbar-nav .nav-link { margin: 0; padding: 12px 0; font-size: 1.25rem; }
+  .navbar-nav .nav-link::after { display: none; }
+  .intro { --name: 28vw; padding-top: 92px; padding-bottom: 28px; }
+  .intro-text { max-width: none; }
+  .quick-links { display: none; }
+  .owl { width: calc(var(--name) * 3.1); left: 50%; bottom: calc(var(--name) * .58); }
+  .stage { padding-top: calc(var(--name) * 2.85); }
+  .project, .flip { --title-x: var(--gutter); --title-y: calc(62.5vw - .24em); --frame-x: 0vw; display: block; }
+  .project .title { font-size: 16vw; }
+  .info, .flip .info { padding: 15vw var(--gutter) 0; }
+  .credits { grid-template-columns: 1fr; row-gap: 4px; }
+  .credits dt { text-align: left; }
+  .credits dd { margin-bottom: 22px; }
+}
+
+/* ---------- Movement ---------- */
+/* Everything here is switched off for visitors who ask their device for less movement. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  h1 span { animation: rise .55s cubic-bezier(.2, .8, .2, 1) both; }
+  h1 span:nth-child(2) { animation-delay: .04s; }
+  h1 span:nth-child(3) { animation-delay: .08s; }
+  h1 span:nth-child(4) { animation-delay: .12s; }
+  h1 span:nth-child(5) { animation-delay: .16s; }
+  h1 span:nth-child(6) { animation-delay: .2s; }
+  h1 span:nth-child(7) { animation-delay: .24s; }
+  .owl { animation: land .5s .4s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes rise { from { transform: translateY(55%); opacity: 0; } }
+  @keyframes land { from { translate: 0 -40px; opacity: 0; } }
+  /* main.js adds .waiting, so nothing is hidden if JavaScript fails */
+  .waiting { opacity: 0; }
+  .reveal, .project { transition: opacity .7s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
