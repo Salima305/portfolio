@@ -79,10 +79,11 @@ h1 span { display: inline-block; }
   .hero { grid-template-columns: 1.5fr 1fr; }
   .hero .character { --size: min(58vw, 80svh); --top: 194px; --lift: 45px; }
 }
-/* A plain disc behind her head */
-.poses::before { content: ""; position: absolute; left: 25%; top: .5%; width: 50%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
 .poses img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; transform-origin: 50% 92%; }
 .poses .show { visibility: visible; animation: change .28s ease-out; }   /* a small bounce each time the picture changes */
+.poses canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.poses.moving canvas { visibility: visible; }
+.poses.moving img { opacity: 0; }
 @keyframes change { from { transform: scaleY(.982); } 60% { transform: scaleY(1.006); } }
 
 /* ---------- Projects: three cards, then two wider ones ---------- */

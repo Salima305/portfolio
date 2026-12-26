@@ -99,6 +99,7 @@ const touch = matchMedia("(hover: none)").matches;    // a phone or tablet
 let place = "";            // where the cursor is: "left", "right", "middle" or "" for nobody
 let greetedAt = -Infinity;
 let steps = [], quietTimer;
+let character;             // the smooth version from character.js, once it has loaded
 
 function say(words) {
   if (words === bubble.textContent) return;
@@ -110,6 +111,7 @@ function say(words) {
 
 function show(pose) {
   if (calm) return;                // reduced motion: keep the first picture
+  if (character) return character.show({ [pose]: 1 });
   const next = pictures.find((picture) => picture.dataset.pose === pose);
   if (!next.naturalWidth) return;  // not loaded yet
   pictures.forEach((picture) => picture.classList.toggle("show", picture === next));
@@ -123,6 +125,7 @@ function work(words) {
   stopSteps();
   place = "";
   show("work");
+  character?.look(0, 0);
   say(words);
 }
 
@@ -144,6 +147,17 @@ function react(event) {
     if (place === "middle") greet();
   }
   if (special) say(special.dataset.say);
+  follow(x, event.clientY / innerHeight);
+}
+
+// The further the cursor goes to one side, the more she turns
+function follow(x, y) {
+  if (!character) return;
+  character.look(x * 2 - 1, y * 2 - 1);
+  if (place !== "left" && place !== "right") return;
+  const part = Math.min(1, Math.max(0, (Math.abs(x - 0.5) - 0.12) / 0.16));
+  const turn = part * part * (3 - 2 * part);
+  character.show({ front: 1 - turn, [place]: turn });
 }
 
 function greet() {
@@ -167,6 +181,20 @@ addEventListener("load", async () => {
       if (!picture.src) picture.src = `img/salima-${picture.dataset.pose}.webp`;
     }
     await Promise.allSettled(pictures.map((picture) => picture.decode()));
+    try {
+      const { startCharacter } = await import("./character.js");
+      const order = ["front", "left", "right", "work", "surprised", "hello"];
+      const box = document.querySelector(".poses");
+      const canvas = box.querySelector("canvas");
+      character = startCharacter(canvas, order.map((pose) => pictures.find((picture) => picture.dataset.pose === pose)));
+      box.classList.add("moving");
+      canvas.addEventListener("webglcontextlost", () => {      // the graphics stopped: go back to pictures
+        character = undefined;
+        box.classList.remove("moving");
+      });
+    } catch (error) {
+      console.warn("Smooth movement could not start, so she changes picture by picture.", error);
+    }
   }
   if (!place) {
     show("hello");

@@ -40,7 +40,8 @@
   <main id="main">
     <!-- Intro -->
     <section class="hero" id="intro">
-      <!-- Six pictures of me. main.js chooses which one to show. -->
+      <!-- Six pictures of me. character.js bends them into each other on the canvas.
+           If that can't run, main.js shows one picture at a time. -->
       <div class="character poses" id="character">
         <img class="show" data-pose="front" src="img/salima-front.webp" width="1254" height="1254" alt="Cartoon of Salima in a cream hijab and maroon blazer, sitting behind a laptop">
         <img data-pose="hello" width="1254" height="1254" alt="">
@@ -48,6 +49,7 @@
         <img data-pose="left" width="1254" height="1254" alt="">
         <img data-pose="right" width="1254" height="1254" alt="">
         <img data-pose="surprised" width="1254" height="1254" alt="">
+        <canvas width="1254" height="1254" aria-hidden="true"></canvas>
       </div>
       <div class="hello">
         <p class="role">MERN stack developer</p>
