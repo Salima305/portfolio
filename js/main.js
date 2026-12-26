@@ -68,6 +68,14 @@ if (!calm && matchMedia("(hover: hover)").matches) {
   });
 }
 
+// The dots on the floor light up around the cursor
+const floor = document.querySelector(".floor");
+floor.addEventListener("pointermove", (event) => {
+  const box = floor.getBoundingClientRect();
+  floor.style.setProperty("--x", `${event.clientX - box.left}px`);
+  floor.style.setProperty("--y", `${event.clientY - box.top}px`);
+}, { passive: true });
+
 // ---------- 5. Copy the email address ----------
 const copy = document.querySelector("#copy");
 if (navigator.clipboard) {
