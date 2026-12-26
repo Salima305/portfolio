@@ -1,218 +1,210 @@
-/**
-* Template Name: Append
-* Template URL: https://bootstrapmade.com/append-bootstrap-website-template/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
+// Small scripts for the page. The page still works if this file does not load.
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-(function() {
-  "use strict";
-
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
-  function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+// ---------- 1. Phone menu: close it after a tap ----------
+const menu = document.querySelector("#menu");
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a") && menu.classList.contains("show")) {
+    bootstrap.Collapse.getOrCreateInstance(menu).hide();
   }
+});
 
-  document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
+// ---------- 2. Highlight the section on screen in the menu ----------
+const navbar = document.querySelector(".navbar");
+const links = [...document.querySelectorAll(".navbar-nav .nav-link")];
+const sections = links.map((link) => document.querySelector(link.hash));
 
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
-
+function markSection() {
+  navbar.classList.toggle("scrolled", scrollY > 10);
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let current = -1;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top < innerHeight * 0.4) current = i;
   });
+  if (atEnd) current = sections.length - 1;
+  links.forEach((link, i) => {
+    link.classList.toggle("active", i === current);
+    if (i === current) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}
 
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
+let waiting = false;
+function onScroll() {
+  if (waiting) return;          // run at most once per frame
+  waiting = true;
+  requestAnimationFrame(() => { markSection(); waiting = false; });
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
+
+// ---------- 3. Fade sections in once ----------
+if (!calm && "IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      entry.target.classList.remove("waiting");
+      watcher.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".work, .reveal").forEach((item) => {
+    if (item.getBoundingClientRect().top > innerHeight) item.classList.add("waiting");
+    watcher.observe(item);
+  });
+}
+
+// ---------- 4. Tilt a project card towards the cursor ----------
+if (!calm && matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".work").forEach((card) => {
+    let box;
+    card.addEventListener("pointerenter", () => { box = card.getBoundingClientRect(); });
+    card.addEventListener("pointermove", (event) => {
+      if (!box) return;
+      const x = (event.clientX - box.left) / box.width - 0.5;   // -0.5 is left, 0.5 is right
+      const y = (event.clientY - box.top) / box.height - 0.5;   // -0.5 is top, 0.5 is bottom
+      card.style.setProperty("--tilt-y", `${(x * 9).toFixed(1)}deg`);
+      card.style.setProperty("--tilt-x", `${(y * -7).toFixed(1)}deg`);
     });
   });
+}
 
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
-  }
+// The dots on the floor light up around the cursor
+const floor = document.querySelector(".floor");
+floor.addEventListener("pointermove", (event) => {
+  const box = floor.getBoundingClientRect();
+  floor.style.setProperty("--x", `${event.clientX - box.left}px`);
+  floor.style.setProperty("--y", `${event.clientY - box.top}px`);
+}, { passive: true });
 
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+// ---------- 5. Copy the email address ----------
+const copy = document.querySelector("#copy");
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("salimasalu305@gmail.com");
+      copy.textContent = "Address copied";
+    } catch {
+      copy.textContent = "Please copy it from the list";
     }
-  }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    setTimeout(() => { copy.textContent = "Copy email address"; }, 2500);
   });
+}
 
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
+// ---------- 6. The character reacts to the visitor ----------
+const hero = document.querySelector("#intro");
+const bubble = document.querySelector("#bubble");
+const pictures = [...document.querySelectorAll(".poses img")];
+const touch = matchMedia("(hover: none)").matches;    // a phone or tablet
+let place = "";            // where the cursor is: "left", "right", "middle" or "" for nobody
+let greetedAt = -Infinity;
+let steps = [], quietTimer;
+let character;             // the smooth version from character.js, once it has loaded
 
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    });
+function say(words) {
+  if (words === bubble.textContent) return;
+  bubble.hidden = true;            // hide and show again, so the small pop animation restarts
+  void bubble.offsetWidth;
+  bubble.textContent = words;
+  bubble.hidden = false;
+}
+
+function show(pose) {
+  if (calm) return;                // reduced motion: keep the first picture
+  if (character) return character.show({ [pose]: 1 });
+  const next = pictures.find((picture) => picture.dataset.pose === pose);
+  if (!next.naturalWidth) return;  // not loaded yet
+  pictures.forEach((picture) => picture.classList.toggle("show", picture === next));
+}
+
+// Do something later. stopSteps() cancels it if the visitor moves away first.
+function later(time, action) { steps.push(setTimeout(action, time)); }
+function stopSteps() { steps.forEach(clearTimeout); steps = []; }
+
+function work(words) {
+  stopSteps();
+  place = "";
+  show("work");
+  character?.look(0, 0);
+  say(words);
+}
+
+function react(event) {
+  if (scrollY > hero.offsetHeight * 0.7) return;      // she is off the screen
+  clearTimeout(quietTimer);
+  quietTimer = setTimeout(() => work("Take your time. I'll keep working."), 6000);
+
+  const x = event.clientX / innerWidth;               // 0 is the left edge, 1 is the right edge
+  const edge = place === "middle" ? 0.31 : 0.35;      // two limits, so she never flickers between pictures
+  const newPlace = x < edge ? "left" : x > 1 - edge ? "right" : "middle";
+  const special = event.target.closest?.("[data-say]");    // links and the big name have their own words
+
+  if (newPlace !== place) {
+    place = newPlace;
+    stopSteps();
+    if (place === "left") { show("left"); say("Are you over there on the left?"); }
+    if (place === "right") { show("right"); say("My projects are right there."); }
+    if (place === "middle") greet();
   }
-  window.addEventListener('load', aosInit);
+  if (special) say(special.dataset.say);
+  follow(x, event.clientY / innerHeight);
+}
 
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+// The further the cursor goes to one side, the more she turns
+function follow(x, y) {
+  if (!character) return;
+  character.look(x * 2 - 1, y * 2 - 1);
+  if (place !== "left" && place !== "right") return;
+  const part = Math.min(1, Math.max(0, (Math.abs(x - 0.5) - 0.12) / 0.16));
+  const turn = part * part * (3 - 2 * part);
+  character.show({ front: 1 - turn, [place]: turn });
+}
 
-  /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
+function greet() {
+  if (performance.now() - greetedAt < 8000) {         // she was surprised a moment ago
+    show("front");
+    say("Hello again!");
+    return;
+  }
+  greetedAt = performance.now();
+  show("surprised");
+  say("Oh, you found me!");
+  later(1300, () => { show("hello"); say("Hello and welcome!"); });
+  later(3600, () => show("front"));
+}
 
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
+say("Hi, I'm Salima. Nice to meet you!");
+addEventListener("load", async () => {
+  // The other pictures load after the page, so the first view stays fast
+  if (!calm) {
+    for (const picture of pictures) {
+      if (!picture.src) picture.src = `img/salima-${picture.dataset.pose}.webp`;
+    }
+    await Promise.allSettled(pictures.map((picture) => picture.decode()));
+    try {
+      const { startCharacter } = await import("./character.js");
+      const order = ["front", "left", "right", "work", "surprised", "hello"];
+      const box = document.querySelector(".poses");
+      const canvas = box.querySelector("canvas");
+      character = startCharacter(canvas, order.map((pose) => pictures.find((picture) => picture.dataset.pose === pose)));
+      box.classList.add("moving");
+      canvas.addEventListener("webglcontextlost", () => {      // the graphics stopped: go back to pictures
+        character = undefined;
+        box.classList.remove("moving");
       });
-    });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
-  });
-
-  /**
-   * Frequently Asked Questions Toggle
-   */
-  document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
-    });
-  });
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
-  }
-
-  window.addEventListener("load", initSwiper);
-
-  /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
+    } catch (error) {
+      console.warn("Smooth movement could not start, so she changes picture by picture.", error);
     }
-  });
-
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
-      }
-    })
   }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
-
-})();
+  if (!place) {
+    show("hello");
+    later(2600, () => work(touch ? "Tap near me to say hello." : "Move your cursor to call me."));
+  }
+  addEventListener("pointermove", react, { passive: true });
+  addEventListener("pointerdown", react, { passive: true });    // a tap on a phone
+  document.documentElement.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(quietTimer);
+    work(touch ? "Tap near me to say hello." : "Move your cursor to call me.");
+  });
+});

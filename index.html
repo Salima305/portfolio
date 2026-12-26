@@ -1,191 +1,190 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Salima Portfolio</title>
-  <meta name="description" content="Salima Frontend Developer Portfolio Website">
-  <meta name="keywords" content="">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Append
-  * Template URL: https://bootstrapmade.com/append-bootstrap-website-template/
-  * Updated: Aug 07 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salima T | MERN Stack Developer</title>
+  <meta name="description" content="Salima T is a MERN stack developer in Kerala, India. See five projects built with React, Node.js, Express, MongoDB, Flutter and Go.">
+  <meta name="theme-color" content="#08090a">
+  <meta property="og:title" content="Salima T | MERN Stack Developer">
+  <meta property="og:description" content="Five projects built with React, Node.js, Express, MongoDB, Flutter and Go.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.navbar{position:static;background:#08090a}.navbar-toggler{display:none}.navbar .collapse{display:block}.navbar-nav{flex-direction:row;flex-wrap:wrap;column-gap:24px}.hero{padding-top:24px}</style></noscript>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="index-page">
-
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1  class="sitename">SALIMA</h1>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
-         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-
-      <a class="btn-getstarted" href="contact.html">Contact Me</a>
-
-    </div>
+  <!-- Navigation (Bootstrap navbar) -->
+  <header>
+    <nav class="navbar navbar-expand-md fixed-top" aria-label="Main">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#intro">Salima T</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main class="main">
+  <main id="main">
+    <!-- Intro -->
+    <section class="hero" id="intro">
+      <!-- Six pictures of me. character.js bends them into each other on the canvas.
+           If that can't run, main.js shows one picture at a time. -->
+      <div class="character poses" id="character">
+        <img class="show" data-pose="front" src="img/salima-front.webp" width="1254" height="1254" alt="Cartoon of Salima in a cream hijab and maroon blazer, sitting behind a laptop">
+        <img data-pose="hello" width="1254" height="1254" alt="">
+        <img data-pose="work" width="1254" height="1254" alt="">
+        <img data-pose="left" width="1254" height="1254" alt="">
+        <img data-pose="right" width="1254" height="1254" alt="">
+        <img data-pose="surprised" width="1254" height="1254" alt="">
+        <canvas width="1254" height="1254" aria-hidden="true"></canvas>
+      </div>
+      <div class="hello">
+        <p class="role">MERN stack developer</p>
+        <p class="bubble" id="bubble" aria-hidden="true" hidden></p>
+      </div>
+      <div class="quick">
+        <h2>Open a project</h2>
+        <ul>
+          <li><a data-say="This one has live chat and video meetings." href="https://shecircleapp.xyz" target="_blank" rel="noopener">SheCircle <span>Women's groups</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+          <li><a data-say="Here, every vote stays secret." href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener">BallotCircle <span>Classroom voting</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+          <li><a data-say="I wrote the server for this one in Go." href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener">LabFlow <span>Lab management</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+          <li><a data-say="This is a mobile app, so I'll show you the code." href="https://github.com/Salima305/DocNoc" target="_blank" rel="noopener">DocNoc <span>Doctor booking</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+          <li><a data-say="Try this one. You can look around without a login." href="https://emprtz.in" target="_blank" rel="noopener">Emprtz <span>Jewellery shop</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+        </ul>
+      </div>
+      <h1 data-say="Yes, that's me!"><span>S</span><span>a</span><span>l</span><span>i</span><span>m</span><span>a</span> <span>T</span></h1>
+      <p class="intro-line">I build complete web apps: the React screens, the Node.js server and the MongoDB data behind them. <span>Based in Kerala, India.</span></p>
+      <div class="hero-buttons">
+        <a class="btn btn-main" data-say="Good choice. There are five to see." href="#projects">View projects</a>
+        <a class="btn btn-line" data-say="I'd love to hear from you." href="#contact">Contact me</a>
+      </div>
+    </section>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-
-      <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
-
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-10">
-            <h2 data-aos="fade-up" data-aos-delay="100">Hi,I am Salima</h2>
-            <p data-aos="fade-up" data-aos-delay="200">MERN Stack Developer | Building Modern Web Applications</p>
+    <!-- Projects -->
+    <section class="wrap floor" id="projects">
+      <h2>Projects</h2>
+      <div class="works">
+        <article class="work" style="--zoom:1.55">
+          <a class="shot" href="https://shecircleapp.xyz" target="_blank" rel="noopener" tabindex="-1"><img src="img/shecircle.webp" width="1264" height="782" loading="lazy" alt="SheCircle login page with email and password fields"></a>
+          <div class="work-text">
+            <h3>SheCircle</h3>
+            <p>A community platform for women's groups, with real-time chat, voting, loans, chit funds, skill exchange and video meetings.</p>
+            <p class="tech">React, Redux Toolkit, Node.js, Express, MongoDB, Socket.IO, WebRTC</p>
+            <div>
+              <a class="btn btn-main" href="https://shecircleapp.xyz" target="_blank" rel="noopener" aria-label="SheCircle live site">Live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+              <a class="btn btn-line" href="https://github.com/Salima305/Shecircle" target="_blank" rel="noopener" aria-label="SheCircle code">Code</a>
+            </div>
           </div>
-      
-        </div>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    
-    
-   
-   
-         
-   
-   
-   
-    
-             
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-  <footer id="footer" class="footer position-relative light-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">SALIMA</span>
-          </a>
-          <p></p>
-          <div class="social-links d-flex mt-4">
-            <a href=""><i class="bi bi-twitter-x"></i></a>
-            <a href="https://facebook.com/salimasalu"><i class="bi bi-facebook"></i></a>
-            <a href="https://instagram.com/salimasalu"><i class="bi bi-instagram"></i></a>
-            <a href="https://linkedin.com/in/salimasalu"><i class="bi bi-linkedin"></i></a>
+        </article>
+        <article class="work" style="--zoom:1.12">
+          <a class="shot" href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener" tabindex="-1"><img src="img/ballotcircle.webp" width="1280" height="800" loading="lazy" alt="BallotCircle sign-in page with student and teacher options"></a>
+          <div class="work-text">
+            <h3>BallotCircle</h3>
+            <p>Classroom elections with a secret ballot and a voting kiosk.</p>
+            <p class="tech">React, Node.js, Express, MongoDB, AWS EC2, Nginx, GitHub Actions</p>
+            <div>
+              <a class="btn btn-main" href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener" aria-label="BallotCircle live site">Live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+              <a class="btn btn-line" href="https://github.com/Salima305/ballot-circle" target="_blank" rel="noopener" aria-label="BallotCircle code">Code</a>
+            </div>
           </div>
-        </div>
-
-        <div class="col-lg-2 col-6 footer-links">
-          <h4>Useful Links</h4>
-          <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-2 col-6 footer-links">
-          <h4>Our Services</h4>
-          <ul>
-            <li><a href="#">Web Design</a></li>
-            <li><a href="#">Web Development</a></li>
-            <li><a href="#">Product Management</a></li>
-            <li><a href="#">Marketing</a></li>
-            <li><a href="#">Graphic Design</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
-          <h4>Contact Us</h4>
-           <p>Malappuram, Kerala</p>
-          <p>India</p>
-          <p class="mt-4"><strong>Phone:</strong> <span>9995492447</span></p>
-          <p><strong>Email:</strong> <span>salimasalu305@gmail.com</span></p>
-        </div>
-
+        </article>
+        <article class="work" style="--zoom:1.35">
+          <a class="shot" href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener" tabindex="-1"><img src="img/labflow.webp" width="1389" height="868" loading="lazy" alt="LabFlow sign-in page on a teal background with laboratory drawings"></a>
+          <div class="work-text">
+            <h3>LabFlow</h3>
+            <p>Laboratory management for patients, billing and reports.</p>
+            <p class="tech">Flutter, Go, MongoDB</p>
+            <div>
+              <a class="btn btn-main" href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener" aria-label="LabFlow live site">Live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+              <a class="btn btn-line" href="https://github.com/Salima305/labflow" target="_blank" rel="noopener" aria-label="LabFlow code">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work wide" style="--zoom:1">
+          <a class="shot" href="https://github.com/Salima305/DocNoc" target="_blank" rel="noopener" tabindex="-1"><img src="img/docnoc.webp" width="1100" height="733" loading="lazy" alt="Picture from the DocNoc sign-in screen: a doctor beside a phone showing Book Appointment" style="object-position:50% 6%"></a>
+          <div class="work-text">
+            <h3>DocNoc</h3>
+            <p>A mobile app for booking doctor appointments. A slot is held for seven minutes while the patient pays.</p>
+            <p class="tech">Flutter, Node.js, Express, MongoDB, Razorpay</p>
+            <div>
+              <a class="btn btn-main" href="https://github.com/Salima305/DocNoc" target="_blank" rel="noopener" aria-label="DocNoc code">Code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="work wide" style="--zoom:1">
+          <a class="shot" href="https://emprtz.in" target="_blank" rel="noopener" tabindex="-1"><img src="img/emprtz.webp" width="1372" height="850" loading="lazy" alt="Emprtz home page with a large pearl photo" style="object-position:0 30%"></a>
+          <div class="work-text">
+            <h3>Emprtz</h3>
+            <p>An online jewellery shop with a cart, coupons, checkout and returns, plus an admin panel to run it.</p>
+            <p class="tech">JavaScript, Node.js, Express, MongoDB, EJS, Bootstrap, Razorpay</p>
+            <div>
+              <a class="btn btn-main" href="https://emprtz.in" target="_blank" rel="noopener" aria-label="Emprtz live site">Live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+              <a class="btn btn-line" href="https://github.com/Salima305/emprtz-ecommerce" target="_blank" rel="noopener" aria-label="Emprtz code">Code</a>
+            </div>
+          </div>
+        </article>
       </div>
-    </div>
-
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <b>Salima</b> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-      
+      <h3 class="inside-title">How they work inside</h3>
+      <div class="inside reveal">
+        <div><img src="img/art-circle.svg" width="360" height="260" alt="" loading="lazy"><div><h4>Everyone hears at once</h4><p>SheCircle uses Socket.IO, so a chat message reaches the group in real time.</p></div></div>
+        <div><img src="img/art-ballot.svg" width="360" height="260" alt="" loading="lazy"><div><h4>Votes stay secret</h4><p>BallotCircle keeps the list of who voted apart from the vote counts.</p></div></div>
+        <div><img src="img/art-link.svg" width="360" height="260" alt="" loading="lazy"><div><h4>Report links expire</h4><p>LabFlow shares a patient's report through a link that stops working after 24 hours.</p></div></div>
+        <div class="wide"><img src="img/art-slot.svg" width="360" height="260" alt="" loading="lazy"><div><h4>No double booking</h4><p>DocNoc allows one confirmed appointment per slot. A payment that arrives too late is marked for a refund.</p></div></div>
+        <div class="wide"><img src="img/art-stock.svg" width="360" height="260" alt="" loading="lazy"><div><h4>Stock stays honest</h4><p>Emprtz takes an item from stock only if enough is left. If the order can't be saved, it starts a refund.</p></div></div>
       </div>
-    </div>
+    </section>
 
-  </footer>
+    <!-- Skills -->
+    <section class="wrap" id="skills">
+      <h2>Skills</h2>
+      <div class="skills reveal">
+        <div><h3>Frontend</h3><ul><li>JavaScript</li><li>React</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Bootstrap</li><li>HTML</li><li>CSS</li></ul></div>
+        <div><h3>Backend</h3><ul><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Socket.IO</li><li>JWT</li></ul></div>
+        <div><h3>Database</h3><ul><li>MongoDB</li><li>Mongoose</li></ul></div>
+        <div><h3>Other</h3><ul><li>Flutter</li><li>Dart</li><li>Go</li><li>Git</li><li>GitHub Actions</li><li>AWS EC2</li><li>Nginx</li></ul></div>
+      </div>
+    </section>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <!-- About: questions that open without any JavaScript -->
+    <section class="wrap" id="about">
+      <h2>About</h2>
+      <div class="about reveal">
+        <img class="photo" src="img/salima.webp" width="960" height="1200" loading="lazy" alt="Salima, smiling slightly, in a cream hijab and maroon blazer with her arms folded">
+        <div class="faq">
+          <details name="about" open><summary>What is my main stack?</summary><p>MERN: MongoDB, Express, React and Node.js.</p></details>
+          <details name="about"><summary>Where did I train?</summary><p>At Staxhaus, in the MERN stack.</p></details>
+          <details name="about"><summary>What else am I studying?</summary><p>I'm a third-year BA (Honours) Psychology student.</p></details>
+          <details name="about"><summary>Do I only build for the web?</summary><p>No. LabFlow and DocNoc are built with Flutter. LabFlow also has a server written in Go.</p></details>
+        </div>
+      </div>
+    </section>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+    <!-- Contact -->
+    <section class="wrap" id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li><a href="mailto:salimasalu305@gmail.com"><span>Email</span><strong>salimasalu305@gmail.com</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+        <li><a href="https://github.com/Salima305" target="_blank" rel="noopener"><span>GitHub</span><strong>Salima305</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/salima-t/" target="_blank" rel="noopener"><span>LinkedIn</span><strong>salima-t</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+      </ul>
+      <button class="btn btn-line" type="button" id="copy" hidden>Copy email address</button>
+    </section>
+  </main>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
-
 </html>
