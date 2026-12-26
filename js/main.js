@@ -83,77 +83,92 @@ if (navigator.clipboard) {
   });
 }
 
-// ---------- 6. The character talks to the visitor ----------
+// ---------- 6. The character reacts to the visitor ----------
 const hero = document.querySelector("#intro");
 const bubble = document.querySelector("#bubble");
-let lastWords = "", quietTimer;
+const pictures = [...document.querySelectorAll(".poses img")];
+const touch = matchMedia("(hover: none)").matches;    // a phone or tablet
+let place = "";            // where the cursor is: "left", "right", "middle" or "" for nobody
+let greetedAt = -Infinity;
+let steps = [], quietTimer;
 
 function say(words) {
-  if (words === lastWords) return;
-  lastWords = words;
+  if (words === bubble.textContent) return;
   bubble.hidden = true;            // hide and show again, so the small pop animation restarts
   void bubble.offsetWidth;
   bubble.textContent = words;
   bubble.hidden = false;
 }
 
-say("Hi, I'm Salima. Nice to meet you!");
-hero.addEventListener("pointermove", (event) => {
-  // Links and the big name have their own words, written in data-say in the HTML
-  const special = event.target.closest("[data-say]");
-  const side = event.clientX / innerWidth;
-  if (special) say(special.dataset.say);
-  else if (side < 0.3) say("I can see you on the left.");
-  else if (side > 0.7) say("My projects are right there.");
-  else say("Hello! You're very close.");
+function show(pose) {
+  if (calm) return;                // reduced motion: keep the first picture
+  const next = pictures.find((picture) => picture.dataset.pose === pose);
+  if (!next.naturalWidth) return;  // not loaded yet
+  pictures.forEach((picture) => picture.classList.toggle("show", picture === next));
+}
+
+// Do something later. stopSteps() cancels it if the visitor moves away first.
+function later(time, action) { steps.push(setTimeout(action, time)); }
+function stopSteps() { steps.forEach(clearTimeout); steps = []; }
+
+function work(words) {
+  stopSteps();
+  place = "";
+  show("work");
+  say(words);
+}
+
+function react(event) {
+  if (scrollY > hero.offsetHeight * 0.7) return;      // she is off the screen
   clearTimeout(quietTimer);
-  quietTimer = setTimeout(() => say("Take your time. I'm still here."), 7000);
-}, { passive: true });
+  quietTimer = setTimeout(() => work("Take your time. I'll keep working."), 6000);
 
-// ---------- 7. Turn towards the cursor ----------
-if (!calm) {
-  const poses = document.querySelector(".poses");
-  const pictures = [...poses.querySelectorAll("img")];
-  let pose = "front";
-  let goal = { x: 0, y: 0 }, now = { x: 0, y: 0 }, moving = false;
+  const x = event.clientX / innerWidth;               // 0 is the left edge, 1 is the right edge
+  const edge = place === "middle" ? 0.31 : 0.35;      // two limits, so she never flickers between pictures
+  const newPlace = x < edge ? "left" : x > 1 - edge ? "right" : "middle";
+  const special = event.target.closest?.("[data-say]");    // links and the big name have their own words
 
-  // The two side pictures load after the page, so the first view stays fast
-  addEventListener("load", () => {
+  if (newPlace !== place) {
+    place = newPlace;
+    stopSteps();
+    if (place === "left") { show("left"); say("Are you over there on the left?"); }
+    if (place === "right") { show("right"); say("My projects are right there."); }
+    if (place === "middle") greet();
+  }
+  if (special) say(special.dataset.say);
+}
+
+function greet() {
+  if (performance.now() - greetedAt < 8000) {         // she was surprised a moment ago
+    show("front");
+    say("Hello again!");
+    return;
+  }
+  greetedAt = performance.now();
+  show("surprised");
+  say("Oh, you found me!");
+  later(1300, () => { show("hello"); say("Hello and welcome!"); });
+  later(3600, () => show("front"));
+}
+
+say("Hi, I'm Salima. Nice to meet you!");
+addEventListener("load", async () => {
+  // The other pictures load after the page, so the first view stays fast
+  if (!calm) {
     for (const picture of pictures) {
       if (!picture.src) picture.src = `img/salima-${picture.dataset.pose}.webp`;
     }
-  });
-
-  function show(name) {
-    const next = pictures.find((picture) => picture.dataset.pose === name);
-    if (name === pose || !next.naturalWidth) return;    // already showing, or not loaded yet
-    pose = name;
-    pictures.forEach((picture) => picture.classList.toggle("show", picture === next));
+    await Promise.allSettled(pictures.map((picture) => picture.decode()));
   }
-
-  // Moves a little closer to the cursor on every frame, then stops
-  function lean() {
-    now.x += (goal.x - now.x) * 0.09;
-    now.y += (goal.y - now.y) * 0.09;
-    poses.style.setProperty("--look-x", now.x.toFixed(3));
-    poses.style.setProperty("--look-y", now.y.toFixed(3));
-    moving = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) > 0.004;
-    if (moving) requestAnimationFrame(lean);
+  if (!place) {
+    show("hello");
+    later(2600, () => work(touch ? "Tap near me to say hello." : "Move your cursor to call me."));
   }
-
-  function look(event) {
-    // -1 is the left or top edge of the window, 1 is the right or bottom edge
-    goal = { x: (event.clientX / innerWidth) * 2 - 1, y: (event.clientY / innerHeight) * 2 - 1 };
-    // She turns at 0.3 and turns back at 0.2, so she never flickers between two pictures
-    const limit = pose === "front" ? 0.3 : 0.2;
-    show(goal.x < -limit ? "left" : goal.x > limit ? "right" : "front");
-    if (!moving) { moving = true; requestAnimationFrame(lean); }
-  }
-  addEventListener("pointermove", look, { passive: true });
-  addEventListener("pointerdown", look, { passive: true });    // a tap on a phone
-
-  // When the cursor leaves the window, she faces forward again
+  addEventListener("pointermove", react, { passive: true });
+  addEventListener("pointerdown", react, { passive: true });    // a tap on a phone
   document.documentElement.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse") look({ clientX: innerWidth / 2, clientY: innerHeight / 2 });
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(quietTimer);
+    work(touch ? "Tap near me to say hello." : "Move your cursor to call me.");
   });
-}
+});

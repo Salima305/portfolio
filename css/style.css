@@ -63,12 +63,12 @@ h1 span { display: inline-block; }
 .intro-line { grid-area: text; margin: 0; max-width: 25em; font-size: 1.125rem; align-self: end; }
 .hero-buttons { grid-area: buttons; justify-self: end; align-self: end; }
 /* --fade darkens the character behind the big name, so the letters stay easy to read */
-.hero .character { --fade: linear-gradient(#000 calc(100svh - 22.5vw - 52px), #00000073 calc(100svh - 19.5vw - 52px), #0000004d 80%, transparent 92%); position: absolute; z-index: 1; --size: min(64vw, 106svh); width: var(--size); aspect-ratio: 1; left: 50%; top: 52px; transform: translateX(-50%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
-.poses, .poses img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.poses { transform-origin: 50% 90%; transform: translate(calc(var(--look-x, 0) * 1.1%), calc(var(--look-y, 0) * .8%)) rotate(calc(var(--look-x, 0) * 1.1deg)); }   /* main.js sets --look-x and --look-y from -1 to 1 */
-.poses img { visibility: hidden; }
-.poses .show { visibility: visible; }   /* no fade: two faces at once would look blurred */
-.laptop { position: absolute; z-index: 2; left: 22%; top: 58%; width: 56%; height: auto; }
+.hero .character { --fade: linear-gradient(#000 calc(100svh - 22.5vw - var(--top)), #00000073 calc(100svh - 19.5vw - var(--top)), #0000004d 80%, transparent 92%); position: absolute; z-index: 1; --size: min(64vw, 106svh); width: var(--size); aspect-ratio: 1; left: 50%; --top: 72px; top: var(--top); transform: translateX(-50%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+/* Narrow laptops: lower, so her hands stay below the project links */
+@media (max-width: 1199.98px) { .hero .character { --top: 132px; } }
+.poses img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; transform-origin: 50% 92%; }
+.poses .show { visibility: visible; animation: change .28s ease-out; }   /* a small bounce each time the picture changes */
+@keyframes change { from { transform: scaleY(.982); } 60% { transform: scaleY(1.006); } }
 
 /* ---------- Projects: three cards, then two wider ones ---------- */
 .works { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); perspective: 1400px; }
@@ -138,13 +138,13 @@ h1 span { display: inline-block; }
   .skills > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 991.98px) and (max-aspect-ratio: 1/1) {
-  .hero .character { --fade: linear-gradient(#000 58%, #00000073 74%, transparent 94%); --size: min(94vw, 68svh); top: 28svh; }
+  .hero .character { --fade: linear-gradient(#000 58%, #00000073 74%, transparent 94%); --size: min(94vw, 68svh); --top: 28svh; }
 }
 @media (max-width: 767.98px) {
   .navbar-nav { padding: 10px 0 4px; }
   .navbar-nav .nav-link { font-size: 1.2rem; padding: 11px 12px; }
   .hero { grid-template: "role" auto "name" 1fr "text" auto "buttons" auto / minmax(0, 1fr); padding-top: 90px; }
-  .hero .character { --fade: linear-gradient(#000 58%, transparent 88%); --size: 122vw; top: calc(64svh - 104vw); }
+  .hero .character { --fade: linear-gradient(#000 58%, transparent 88%); --size: 108vw; top: calc(64svh - 92vw); }
   .quick { display: none; }
   .hero .hello { position: static; }
   .role { position: relative; z-index: 2; }
@@ -160,7 +160,7 @@ h1 span { display: inline-block; }
 
 /* Shorter phones: a smaller character. The shortest ones have no room for the bubble. */
 @media (max-width: 767.98px) and (max-height: 760px) {
-  .hero .character { --size: 98vw; top: calc(64svh - 80vw); }
+  .hero .character { --size: 88vw; top: calc(64svh - 71vw); }
   .bubble { top: calc(64svh - 21vw); }
 }
 @media (max-width: 767.98px) and (max-height: 690px) {

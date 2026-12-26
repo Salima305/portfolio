@@ -1,6 +1,6 @@
 # Salima T | Portfolio
 
-A one-page portfolio with a painted portrait of me that turns towards the cursor.
+A one-page portfolio with a cartoon of me that reacts to the cursor.
 
 Built with HTML, CSS, Bootstrap 5.3.8 and plain JavaScript.
 
@@ -8,8 +8,8 @@ Built with HTML, CSS, Bootstrap 5.3.8 and plain JavaScript.
 |---|---|
 | `index.html` | All the content |
 | `css/style.css` | Colours, layout and animation |
-| `js/main.js` | Menu, section highlight, scroll effects, copy button, speech bubble and the turning portrait |
-| `img/salima-*.webp` | The portrait facing left, front and right |
+| `js/main.js` | Menu, section highlight, scroll effects, copy button, speech bubble and the character's reactions |
+| `img/salima-*.webp` | The six pictures of the character |
 | `vendor/` | Bootstrap (MIT licence) |
 
 ## Run it on your computer
