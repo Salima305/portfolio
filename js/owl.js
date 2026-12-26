@@ -20,7 +20,7 @@ export function startOwl(canvas, onReady) {
   camera.lookAt(0, 1.27, 0);
 
   // ---------- 2. Lights ----------
-  scene.add(new THREE.HemisphereLight(0xcfe6ea, 0x14262b, 1.5));
+  scene.add(new THREE.HemisphereLight(0xffe6f2, 0x3a0a24, 1.5));
   const addLight = (colour, power, x, y, z) => {
     const light = new THREE.DirectionalLight(colour, power);
     light.position.set(x, y, z);
@@ -28,7 +28,7 @@ export function startOwl(canvas, onReady) {
   };
   addLight(0xfff4e0, 2.6, -3, 5, 5);  // main light, front left
   addLight(AMBER, 5, 5, 2.5, -3);     // warm edge light, behind right
-  addLight(0x6fc3d0, 3, -5, 2, -3);   // cool edge light, behind left
+  addLight(0xff8fc8, 4, -5, 2, -3);   // cool edge light, behind left
 
   // ---------- 3. Feathers ----------
   // One feather shape is copied hundreds of times (InstancedMesh), which is fast.
@@ -72,14 +72,14 @@ export function startOwl(canvas, onReady) {
     return makeFeathers(list);
   }
 
-  const SLATE = ["#2c4a52", "#34565e", "#274148"];
-  const CREAM = ["#d9ddd0", "#c4ccc2"];
-  const slate = (row, i) => SLATE[(row + i) % 3];
+  const PLUM = ["#6b1443", "#7d1a50", "#5c1039"];
+  const PINK = ["#ffdcec", "#f7c6de"];
+  const plum = (row, i) => PLUM[(row + i) % 3];
 
   // ---------- 4. Body, wings and feet ----------
   const owl = new THREE.Group();
   scene.add(owl);
-  const dark = new THREE.MeshStandardMaterial({ color: 0x1b2f35, roughness: 1 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x3a0620, roughness: 1 });
   const amber = new THREE.MeshStandardMaterial({ color: AMBER, roughness: 0.55 });
 
   const body = new THREE.Group();
@@ -92,14 +92,14 @@ export function startOwl(canvas, onReady) {
     rx: 0.76, ry: 0.86, rz: 0.68, rows: 17, width: 0.095, length: 0.16,
     colourAt: (p, row, i) => {
       const chest = p.z > 0.2 && Math.abs(p.x) < 0.5 && p.y > -0.72;
-      return chest ? ((row * 2 + i) % 3 === 0 ? "#4a6a70" : CREAM[i % 2]) : slate(row, i);
+      return chest ? ((row * 2 + i) % 3 === 0 ? "#a12a68" : PINK[i % 2]) : plum(row, i);
     },
   }));
 
   const wings = [-1, 1].map((side) => {
     const pivot = new THREE.Group();
     pivot.position.set(side * 0.66, 0.4, 0.02);
-    const wing = coverEgg({ rx: 0.15, ry: 0.6, rz: 0.5, rows: 12, width: 0.11, length: 0.2, skip: (p) => Math.abs(p.y) > 0.56, colourAt: (p, row, i) => slate(row, i + 1) });
+    const wing = coverEgg({ rx: 0.15, ry: 0.6, rz: 0.5, rows: 12, width: 0.11, length: 0.2, skip: (p) => Math.abs(p.y) > 0.56, colourAt: (p, row, i) => plum(row, i + 1) });
     wing.position.set(side * 0.05, -0.42, 0);
     pivot.add(wing);
     body.add(pivot);
@@ -125,12 +125,12 @@ export function startOwl(canvas, onReady) {
 
   const EYE_X = 0.31, EYE_Y = 0.02, EYE_Z = 0.5, EYE_R = 0.25;
   const nearEye = (p) => p.z > 0 && Math.hypot(Math.abs(p.x) - EYE_X, p.y - EYE_Y) < 0.33;
-  head.add(coverEgg({ rx: 0.79, ry: 0.63, rz: 0.62, rows: 14, width: 0.09, length: 0.15, skip: nearEye, colourAt: (p, row, i) => slate(row, i) }));
+  head.add(coverEgg({ rx: 0.79, ry: 0.63, rz: 0.62, rows: 14, width: 0.09, length: 0.15, skip: nearEye, colourAt: (p, row, i) => plum(row, i) }));
 
   // Rings of pale feathers around the eyes, then brows and ear tufts
   const face = [];
   for (const side of [-1, 1]) {
-    [[0.35, "#8fa3a3", 0.1], [0.28, "#d9ddd0", 0.1]].forEach(([radius, colour, length], ring) => {
+    [[0.35, "#e39abf", 0.1], [0.28, "#ffe3f0", 0.1]].forEach(([radius, colour, length], ring) => {
       for (let i = 0; i < 26; i++) {
         const a = (i / 26) * Math.PI * 2;
         const along = new THREE.Vector3(Math.cos(a), Math.sin(a), 0);
@@ -143,7 +143,7 @@ export function startOwl(canvas, onReady) {
       face.push({
         at: new THREE.Vector3(side * (0.07 + t * 0.5), 0.17 + t * 0.42, 0.66 - t * 0.3),
         along: new THREE.Vector3(side * 0.75, 0.75, -0.2), out: new THREE.Vector3(0, 0.35, 1),
-        width: 0.055 + t * 0.03, length: 0.15 + t * 0.1, colour: t < 0.6 ? "#e6e8dd" : "#3a5d65",
+        width: 0.055 + t * 0.03, length: 0.15 + t * 0.1, colour: t < 0.6 ? "#fff0f6" : "#7d1a50",
       });
     }
   }
@@ -175,7 +175,7 @@ export function startOwl(canvas, onReady) {
   const irisMaterial = new THREE.MeshPhysicalMaterial({ map: irisTexture(), emissive: 0xffffff, emissiveMap: irisTexture(), emissiveIntensity: 0.28, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.06 });
   const black = new THREE.MeshBasicMaterial({ color: 0x050607 });
   const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const lidMaterial = new THREE.MeshStandardMaterial({ color: 0x4d6c72, roughness: 0.9 });
+  const lidMaterial = new THREE.MeshStandardMaterial({ color: 0x8f2a60, roughness: 0.9 });
 
   const eyes = [-1, 1].map((side) => {
     const socket = new THREE.Group();

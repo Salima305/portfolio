@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Salima T | MERN Stack Developer</title>
   <meta name="description" content="Salima T is a MERN stack developer in Kerala, India. See three live projects built with React, Node.js, Express, MongoDB, Flutter and Go.">
-  <meta name="theme-color" content="#0a1216">
+  <meta name="theme-color" content="#8f0f55">
   <meta property="og:title" content="Salima T | MERN Stack Developer">
   <meta property="og:description" content="Three live projects built with React, Node.js, Express, MongoDB, Flutter and Go.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <noscript><style>.navbar{position:static}.navbar-toggler{display:none}.navbar .collapse{display:block}.navbar-nav{flex-direction:row;flex-wrap:wrap;column-gap:24px}.intro{padding-top:24px}</style></noscript>
+  <noscript><style>.navbar{position:static}.navbar-toggler{display:none}.navbar .collapse{display:block}.navbar-nav{flex-direction:row;flex-wrap:wrap;column-gap:24px}.hero{padding-top:24px}</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,13 +22,11 @@
   <!-- Navigation (Bootstrap navbar) -->
   <header>
     <nav class="navbar navbar-expand-md fixed-top" aria-label="Main">
-      <div class="container-fluid gutter">
+      <div class="container-fluid">
         <a class="navbar-brand" href="#intro">Salima T</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
             <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
             <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
@@ -41,87 +39,77 @@
 
   <main id="main">
     <!-- Intro -->
-    <section class="intro gutter" id="intro">
-      <div class="intro-text">
-        <p class="lead-line">MERN stack developer in Kerala, India. I build web apps with React, Node.js, Express and MongoDB.</p>
-        <a class="btn btn-amber" href="#projects">View projects</a>
-        <a class="btn btn-line" href="#contact">Contact me</a>
+    <section class="hero panel" id="intro">
+      <h1>Salima T</h1>
+      <div class="hero-left">
+        <p class="role">MERN stack developer</p>
+        <p>Based in Kerala, India. I build web apps with React, Node.js, Express and MongoDB.</p>
+        <a class="btn btn-white" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
       </div>
-      <ul class="quick-links" aria-label="Open a live project">
-        <li><a href="https://shecircleapp.xyz" target="_blank" rel="noopener">SheCircle <span>Live site</span></a></li>
-        <li><a href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener">BallotCircle <span>Live site</span></a></li>
-        <li><a href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener">LabFlow <span>Live site</span></a></li>
-      </ul>
-      <div class="stage">
-        <!-- The picture shows first. The moving 3D owl replaces it when it is ready. -->
-        <div class="owl" id="owl">
-          <img src="img/owl.webp" width="900" height="900" alt="A teal owl with large amber eyes, sitting on the name Salima T">
-          <canvas aria-hidden="true"></canvas>
-        </div>
-        <h1><span>S</span><span>a</span><span>l</span><span>i</span><span>m</span><span>a</span> <span>T</span></h1>
+      <!-- The middle of the page. The still picture shows until the 3D owl is ready. -->
+      <div class="owl" id="owl">
+        <img src="img/owl.webp" width="900" height="900" alt="A plum-coloured owl with large amber eyes">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-right">
+        <h2>Live projects</h2>
+        <ul class="quick">
+          <li><a href="https://shecircleapp.xyz" target="_blank" rel="noopener"><img src="img/shecircle.webp" width="1264" height="782" alt=""><span><strong>SheCircle</strong>React, Node.js, MongoDB</span><em>Open</em></a></li>
+          <li><a href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener"><img src="img/ballotcircle.webp" width="1280" height="800" alt=""><span><strong>BallotCircle</strong>React, Node.js, AWS EC2</span><em>Open</em></a></li>
+          <li><a href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener"><img src="img/labflow.webp" width="1389" height="868" alt=""><span><strong>LabFlow</strong>Flutter, Go, MongoDB</span><em>Open</em></a></li>
+        </ul>
       </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects">
-      <h2 class="gutter">Projects</h2>
-
-      <article class="project" style="--on-image:#0a1216">
-        <h3 class="title">SheCircle</h3>
-        <a class="frame" href="https://shecircleapp.xyz" target="_blank" rel="noopener" tabindex="-1">
-          <img src="img/shecircle.webp" width="1264" height="782" loading="lazy" alt="SheCircle login page with email and password fields">
-          <span class="title" aria-hidden="true">SheCircle</span>
-        </a>
-        <div class="info">
+    <section class="plain" id="projects">
+      <h2>Projects</h2>
+      <article class="work">
+        <a class="shot" href="https://shecircleapp.xyz" target="_blank" rel="noopener" tabindex="-1"><img src="img/shecircle.webp" width="1264" height="782" loading="lazy" alt="SheCircle login page with email and password fields"></a>
+        <div class="work-text">
+          <h3>SheCircle</h3>
           <p>A community platform for women's groups, with real-time chat, voting, loans, chit funds, skill exchange and video meetings.</p>
           <p class="tech">React, Redux Toolkit, Node.js, Express, MongoDB, Socket.IO, WebRTC</p>
-          <a class="btn btn-amber" href="https://shecircleapp.xyz" target="_blank" rel="noopener" aria-label="SheCircle live site">Live site</a>
+          <a class="btn btn-berry" href="https://shecircleapp.xyz" target="_blank" rel="noopener" aria-label="SheCircle live site">Live site</a>
           <a class="btn btn-line" href="https://github.com/Salima305/Shecircle" target="_blank" rel="noopener" aria-label="SheCircle code">Code</a>
         </div>
       </article>
-
-      <article class="project flip" style="--on-image:#0a1216">
-        <h3 class="title">BallotCircle</h3>
-        <a class="frame" href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener" tabindex="-1">
-          <img src="img/ballotcircle.webp" width="1280" height="800" loading="lazy" alt="BallotCircle sign-in page with student and teacher options">
-          <span class="title" aria-hidden="true">BallotCircle</span>
-        </a>
-        <div class="info">
+      <article class="work">
+        <a class="shot" href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener" tabindex="-1"><img src="img/ballotcircle.webp" width="1280" height="800" loading="lazy" alt="BallotCircle sign-in page with student and teacher options"></a>
+        <div class="work-text">
+          <h3>BallotCircle</h3>
           <p>Classroom elections with a secret ballot and a voting kiosk.</p>
           <p class="tech">React, Node.js, Express, MongoDB, AWS EC2, Nginx, GitHub Actions</p>
-          <a class="btn btn-amber" href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener" aria-label="BallotCircle live site">Live site</a>
+          <a class="btn btn-berry" href="https://ballot.shecircleapp.xyz" target="_blank" rel="noopener" aria-label="BallotCircle live site">Live site</a>
           <a class="btn btn-line" href="https://github.com/Salima305/ballot-circle" target="_blank" rel="noopener" aria-label="BallotCircle code">Code</a>
         </div>
       </article>
-
-      <article class="project" style="--on-image:#ffffff">
-        <h3 class="title">LabFlow</h3>
-        <a class="frame" href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener" tabindex="-1">
-          <img src="img/labflow.webp" width="1389" height="868" loading="lazy" alt="LabFlow sign-in page on a teal background with laboratory drawings">
-          <span class="title" aria-hidden="true">LabFlow</span>
-        </a>
-        <div class="info">
+      <article class="work">
+        <a class="shot" href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener" tabindex="-1"><img src="img/labflow.webp" width="1389" height="868" loading="lazy" alt="LabFlow sign-in page on a teal background with laboratory drawings"></a>
+        <div class="work-text">
+          <h3>LabFlow</h3>
           <p>Laboratory management for patients, billing and reports.</p>
           <p class="tech">Flutter, Go, MongoDB</p>
-          <a class="btn btn-amber" href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener" aria-label="LabFlow live site">Live site</a>
+          <a class="btn btn-berry" href="https://labflow-5f8bc.web.app" target="_blank" rel="noopener" aria-label="LabFlow live site">Live site</a>
           <a class="btn btn-line" href="https://github.com/Salima305/labflow" target="_blank" rel="noopener" aria-label="LabFlow code">Code</a>
         </div>
       </article>
     </section>
 
-    <!-- Skills, set like the credits at the end of a film -->
-    <section class="gutter" id="skills">
+    <!-- Skills -->
+    <section class="panel dark" id="skills">
       <h2>Skills</h2>
-      <dl class="credits reveal">
-        <dt>Frontend</dt><dd>JavaScript, React, Redux Toolkit, Tailwind CSS, Bootstrap, HTML, CSS</dd>
-        <dt>Backend</dt><dd>Node.js, Express, REST APIs, Socket.IO, JWT</dd>
-        <dt>Database</dt><dd>MongoDB, Mongoose</dd>
-        <dt>Other</dt><dd>Flutter, Dart, Go, Git, GitHub Actions, AWS EC2, Nginx</dd>
+      <dl class="skills reveal">
+        <div><dt>Frontend</dt><dd>JavaScript, React, Redux Toolkit, Tailwind CSS, Bootstrap, HTML, CSS</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Express, REST APIs, Socket.IO, JWT</dd></div>
+        <div><dt>Database</dt><dd>MongoDB, Mongoose</dd></div>
+        <div><dt>Other</dt><dd>Flutter, Dart, Go, Git, GitHub Actions, AWS EC2, Nginx</dd></div>
       </dl>
     </section>
 
     <!-- About -->
-    <section class="gutter" id="about">
+    <section class="plain" id="about">
       <div class="row g-4 reveal">
         <div class="col-lg-4"><h2>About</h2></div>
         <div class="col-lg-8"><p class="statement">I trained in the MERN stack at Staxhaus. I'm also a third-year BA (Honours) Psychology student.</p></div>
@@ -129,20 +117,19 @@
     </section>
 
     <!-- Contact -->
-    <section class="gutter" id="contact">
+    <section class="panel" id="contact">
       <h2>Contact</h2>
       <a class="email" href="mailto:salimasalu305@gmail.com">salimasalu305@gmail.com</a>
-      <div class="contact-links">
-        <a class="btn btn-ink" href="mailto:salimasalu305@gmail.com">Send me an email</a>
-        <button class="btn btn-ink-line" type="button" id="copy" hidden>Copy address</button>
-        <a class="btn btn-ink-line" href="https://github.com/Salima305" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ink-line" href="https://www.linkedin.com/in/salima-t/" target="_blank" rel="noopener">LinkedIn</a>
+      <div>
+        <a class="btn btn-white" href="mailto:salimasalu305@gmail.com">Send me an email</a>
+        <button class="btn btn-ghost" type="button" id="copy" hidden>Copy address</button>
+        <a class="btn btn-ghost" href="https://github.com/Salima305" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/salima-t/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-      <!-- The owl looks over the edge of the page -->
       <svg class="peek" viewBox="0 0 320 130" aria-hidden="true">
-        <path d="M28 130C24 92 34 66 48 52L30 4C58 10 82 20 98 30a150 150 0 0 1 124 0C238 20 262 10 290 4l-18 48c14 14 24 40 20 78Z" fill="#0a1216"/>
-        <g class="peek-eye"><circle cx="108" cy="88" r="36" fill="#f5ae45"/><circle class="pupil" cx="108" cy="88" r="17" fill="#0a1216"/></g>
-        <g class="peek-eye"><circle cx="212" cy="88" r="36" fill="#f5ae45"/><circle class="pupil" cx="212" cy="88" r="17" fill="#0a1216"/></g>
+        <path d="M28 130C24 92 34 66 48 52L30 4C58 10 82 20 98 30a150 150 0 0 1 124 0C238 20 262 10 290 4l-18 48c14 14 24 40 20 78Z" fill="#2b0516"/>
+        <g><circle cx="108" cy="88" r="36" fill="#f5ae45"/><circle class="pupil" cx="108" cy="88" r="17" fill="#2b0516"/></g>
+        <g><circle cx="212" cy="88" r="36" fill="#f5ae45"/><circle class="pupil" cx="212" cy="88" r="17" fill="#2b0516"/></g>
         <path d="M149 106h22l-11 22Z" fill="#f5ae45"/>
       </svg>
     </section>

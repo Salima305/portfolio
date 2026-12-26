@@ -29,31 +29,17 @@ function markSection() {
   });
 }
 
-// ---------- 3. Slide each project title a little while scrolling ----------
-const projects = [...document.querySelectorAll(".project")];
-function slideTitles() {
-  if (calm) return;
-  projects.forEach((project) => {
-    const box = project.getBoundingClientRect();
-    if (box.bottom < 0 || box.top > innerHeight) return;
-    const middle = (box.top + box.height / 2 - innerHeight / 2) / innerHeight;  // -1 to 1
-    const direction = project.classList.contains("flip") ? -1 : 1;
-    const distance = innerWidth < 768 ? 0 : innerWidth * 0.035;
-    project.style.setProperty("--shift", `${(middle * distance * direction).toFixed(1)}px`);
-  });
-}
-
 let waiting = false;
 function onScroll() {
   if (waiting) return;          // run at most once per frame
   waiting = true;
-  requestAnimationFrame(() => { markSection(); slideTitles(); waiting = false; });
+  requestAnimationFrame(() => { markSection(); waiting = false; });
 }
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
 
-// ---------- 4. Fade sections in once ----------
+// ---------- 3. Fade sections in once ----------
 if (!calm && "IntersectionObserver" in window) {
   const watcher = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
@@ -61,13 +47,13 @@ if (!calm && "IntersectionObserver" in window) {
       watcher.unobserve(entry.target);
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".project, .reveal").forEach((item) => {
+  document.querySelectorAll(".work, .reveal").forEach((item) => {
     if (item.getBoundingClientRect().top > innerHeight) item.classList.add("waiting");
     watcher.observe(item);
   });
 }
 
-// ---------- 5. Copy the email address ----------
+// ---------- 4. Copy the email address ----------
 const copy = document.querySelector("#copy");
 if (navigator.clipboard) {
   copy.hidden = false;
@@ -82,7 +68,7 @@ if (navigator.clipboard) {
   });
 }
 
-// ---------- 6. The small owl in Contact looks at the cursor ----------
+// ---------- 5. The small owl in Contact looks at the cursor ----------
 const pupils = document.querySelectorAll(".peek .pupil");
 if (!calm) {
   addEventListener("pointermove", (event) => {
@@ -97,7 +83,7 @@ if (!calm) {
   }, { passive: true });
 }
 
-// ---------- 7. Load the 3D owl last. If it fails, the picture stays. ----------
+// ---------- 6. Load the 3D owl last. If it fails, the picture stays. ----------
 if (!calm) {
   addEventListener("load", async () => {
     try {
