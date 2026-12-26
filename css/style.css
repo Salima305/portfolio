@@ -59,11 +59,12 @@ h1 { grid-area: name; font-size: 13.85vw; line-height: 1; white-space: nowrap; t
 h1 span { display: inline-block; }
 .intro-line { grid-area: text; margin: 0; max-width: 25em; font-size: 1.125rem; align-self: end; }
 .hero-buttons { grid-area: buttons; justify-self: end; align-self: end; }
-.hero .owl { position: absolute; z-index: 1; --owl: min(62vw, 104svh); width: var(--owl); aspect-ratio: 1; left: 50%; top: calc(58px - var(--owl) * .03); transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 58%, transparent 88%); mask-image: linear-gradient(#000 58%, transparent 88%); }
-.owl img, .owl canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.owl canvas { opacity: 0; }
-.owl.ready canvas { opacity: 1; }
-.owl.ready img { visibility: hidden; }
+/* --fade darkens the character behind the big name, so the letters stay easy to read */
+.hero .character { --fade: linear-gradient(#000 calc(100svh - 22.5vw - 52px), #00000073 calc(100svh - 19.5vw - 52px), #0000004d 80%, transparent 92%); position: absolute; z-index: 1; --size: min(64vw, 106svh); width: var(--size); aspect-ratio: 1; left: 50%; top: 52px; transform: translateX(-50%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.character img, .character canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.character canvas { opacity: 0; }
+.character.ready canvas { opacity: 1; }
+.character.ready img { visibility: hidden; }
 
 /* ---------- Projects: picture and text swap sides on each row ---------- */
 .works { border: 1px solid var(--line); }
@@ -97,6 +98,8 @@ h1 span { display: inline-block; }
 .skills ul { list-style: none; margin: 0; padding: 0; font-size: 1.1875rem; line-height: 1.85; }
 
 /* ---------- About ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.photo { width: 100%; height: auto; display: block; }
 .faq { display: grid; gap: 14px; }
 .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; list-style: none; cursor: pointer; background: #1c1f21; padding: clamp(16px, 1.9vw, 26px) clamp(18px, 2.6vw, 36px); font-size: clamp(1.125rem, 1.9vw, 1.6rem); font-weight: 500; line-height: 1.35; transition: background-color .2s, color .2s; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -120,17 +123,17 @@ h1 span { display: inline-block; }
   .skills > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 991.98px) and (max-aspect-ratio: 1/1) {
-  .hero .owl { --owl: min(104vw, 76svh); top: 21svh; }
+  .hero .character { --fade: linear-gradient(#000 58%, #00000073 74%, transparent 94%); --size: min(104vw, 76svh); top: 21svh; }
 }
 @media (max-width: 767.98px) {
   .navbar-nav { padding: 10px 0 4px; }
   .navbar-nav .nav-link { font-size: 1.2rem; padding: 11px 12px; }
   .hero { grid-template: "role" auto "name" 1fr "text" auto "buttons" auto / minmax(0, 1fr); padding-top: 90px; }
-  .hero .owl { --owl: 122vw; top: calc(64svh - 104vw); }
+  .hero .character { --fade: linear-gradient(#000 58%, transparent 88%); --size: 122vw; top: calc(64svh - 104vw); }
   .quick { display: none; }
   h1 { font-size: 13.7vw; align-self: end; margin-bottom: .35em; }
   .hero-buttons { justify-self: start; margin-top: 20px; }
-  .work, .inside { grid-template-columns: minmax(0, 1fr); }
+  .work, .inside, .about { grid-template-columns: minmax(0, 1fr); }
   .inside > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .contact-list a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
   .contact-list span { grid-column: 1 / -1; font-size: 1rem; }

@@ -68,15 +68,15 @@ if (navigator.clipboard) {
   });
 }
 
-// ---------- 5. Load the 3D owl last. If it fails, the picture stays. ----------
+// ---------- 5. Load the 3D character last. If it fails, the picture stays. ----------
 if (!calm) {
   addEventListener("load", async () => {
     try {
-      const owl = document.querySelector("#owl");
-      const { startOwl } = await import("./owl.js");
-      startOwl(owl.querySelector("canvas"), () => owl.classList.add("ready"));
+      const box = document.querySelector("#character");
+      const { startCharacter } = await import("./character.js");
+      startCharacter(box.querySelector("canvas"), () => box.classList.add("ready"));
     } catch (error) {
-      console.warn("The 3D owl could not start, so the picture is shown.", error);
+      console.warn("The 3D character could not start, so the picture is shown.", error);
     }
   });
 }
