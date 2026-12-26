@@ -66,17 +66,18 @@ h1 span { display: inline-block; }
 .intro-line { grid-area: text; margin: 0; max-width: 26em; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.5; align-self: end; }
 .intro-line span { display: block; margin-top: 8px; font-size: 1rem; color: #c3c8cc; }
 .hero-buttons { grid-area: buttons; justify-self: end; align-self: end; }
+/* --top keeps her raised hands below the project list when the window is tall enough */
 /* --fade darkens the character behind the big name, so the letters stay easy to read */
-.hero .character { --fade: linear-gradient(#000 calc(100svh - 22.5vw - var(--lift) - var(--top)), #00000073 calc(100svh - 19.5vw - var(--lift) - var(--top)), #0003 calc(100svh - 11vw - var(--top)), transparent min(92%, calc(100svh - var(--top)))); position: absolute; z-index: 1; --size: min(64vw, 106svh); width: var(--size); aspect-ratio: 1; left: 50%; --top: 72px; --lift: 0px; top: var(--top); transform: translateX(-50%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.hero .character { --fade: linear-gradient(#000 calc(100svh - 22.5vw - var(--lift) - var(--top)), #00000073 calc(100svh - 19.5vw - var(--lift) - var(--top)), #0003 calc(100svh - 11vw - var(--top)), transparent min(92%, calc(100svh - var(--top)))); position: absolute; z-index: 1; --size: min(64vw, 106svh); width: var(--size); aspect-ratio: 1; left: 50%; --lift: 0px; --top: max(72px, min(385px - .35 * var(--size), 100svh - 22.5vw - var(--lift) - .47 * var(--size))); top: var(--top); transform: translateX(-50%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
 /* Smaller laptops: she and the list get smaller, so her hands never cover a link */
 @media (max-width: 1359.98px) {
-  .hero .character { --size: min(60vw, 94svh); }
+  .hero .character { --size: min(60vw, 94svh); --lift: 20px; }
   .quick { width: min(250px, 100%); }
   .quick span { display: none; }
 }
 @media (max-width: 1099.98px) {
   .hero { grid-template-columns: 1.5fr 1fr; }
-  .hero .character { --size: min(58vw, 80svh); --top: 185px; --lift: 45px; }
+  .hero .character { --size: min(58vw, 80svh); --top: 194px; --lift: 45px; }
 }
 /* A plain disc behind her head */
 .poses::before { content: ""; position: absolute; left: 25%; top: .5%; width: 50%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
@@ -162,7 +163,7 @@ h1 span { display: inline-block; }
 }
 @media (max-width: 991.98px) and (max-aspect-ratio: 1/1) {
   .hero { grid-template-columns: 1fr 1fr; }
-  .hero .character { --fade: linear-gradient(#000 58%, #00000073 74%, transparent 94%); --size: min(86vw, 60svh); --top: 36svh; }
+  .hero .character { --fade: linear-gradient(#000 58%, #00000073 74%, transparent 94%); --size: min(80vw, 100svh - 420px); --top: max(36svh, 385px); }
 }
 @media (max-width: 767.98px) {
   .navbar-nav { padding: 10px 0 4px; }
