@@ -64,10 +64,11 @@ h1 span { display: inline-block; }
 .hero-buttons { grid-area: buttons; justify-self: end; align-self: end; }
 /* --fade darkens the character behind the big name, so the letters stay easy to read */
 .hero .character { --fade: linear-gradient(#000 calc(100svh - 22.5vw - 52px), #00000073 calc(100svh - 19.5vw - 52px), #0000004d 80%, transparent 92%); position: absolute; z-index: 1; --size: min(64vw, 106svh); width: var(--size); aspect-ratio: 1; left: 50%; top: 52px; transform: translateX(-50%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
-.character img, .character canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.character canvas { opacity: 0; }
-.character.ready canvas { opacity: 1; }
-.character.ready img { visibility: hidden; }
+.poses, .poses img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poses { transform-origin: 50% 90%; transform: translate(calc(var(--look-x, 0) * 1.1%), calc(var(--look-y, 0) * .8%)) rotate(calc(var(--look-x, 0) * 1.1deg)); }   /* main.js sets --look-x and --look-y from -1 to 1 */
+.poses img { visibility: hidden; }
+.poses .show { visibility: visible; }   /* no fade: two faces at once would look blurred */
+.laptop { position: absolute; z-index: 2; left: 22%; top: 58%; width: 56%; height: auto; }
 
 /* ---------- Projects: three cards, then two wider ones ---------- */
 .works { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); perspective: 1400px; }
@@ -137,7 +138,7 @@ h1 span { display: inline-block; }
   .skills > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 991.98px) and (max-aspect-ratio: 1/1) {
-  .hero .character { --fade: linear-gradient(#000 58%, #00000073 74%, transparent 94%); --size: min(104vw, 76svh); top: 21svh; }
+  .hero .character { --fade: linear-gradient(#000 58%, #00000073 74%, transparent 94%); --size: min(94vw, 68svh); top: 28svh; }
 }
 @media (max-width: 767.98px) {
   .navbar-nav { padding: 10px 0 4px; }
