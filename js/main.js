@@ -83,7 +83,34 @@ if (navigator.clipboard) {
   });
 }
 
-// ---------- 6. Load the 3D character last. If it fails, the picture stays. ----------
+// ---------- 6. The character talks to the visitor ----------
+const hero = document.querySelector("#intro");
+const bubble = document.querySelector("#bubble");
+let lastWords = "", quietTimer;
+
+function say(words) {
+  if (words === lastWords) return;
+  lastWords = words;
+  bubble.hidden = true;            // hide and show again, so the small pop animation restarts
+  void bubble.offsetWidth;
+  bubble.textContent = words;
+  bubble.hidden = false;
+}
+
+say("Hi, I'm Salima. Nice to meet you!");
+hero.addEventListener("pointermove", (event) => {
+  // Links and the big name have their own words, written in data-say in the HTML
+  const special = event.target.closest("[data-say]");
+  const side = event.clientX / innerWidth;
+  if (special) say(special.dataset.say);
+  else if (side < 0.3) say("I can see you on the left.");
+  else if (side > 0.7) say("My projects are right there.");
+  else say("Hello! You're very close.");
+  clearTimeout(quietTimer);
+  quietTimer = setTimeout(() => say("Take your time. I'm still here."), 7000);
+}, { passive: true });
+
+// ---------- 7. Load the 3D character last. If it fails, the picture stays. ----------
 if (!calm) {
   addEventListener("load", async () => {
     try {
