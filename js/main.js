@@ -62,28 +62,13 @@ if (navigator.clipboard) {
       await navigator.clipboard.writeText("salimasalu305@gmail.com");
       copy.textContent = "Address copied";
     } catch {
-      copy.textContent = "Please copy it from above";
+      copy.textContent = "Please copy it from the list";
     }
-    setTimeout(() => { copy.textContent = "Copy address"; }, 2500);
+    setTimeout(() => { copy.textContent = "Copy email address"; }, 2500);
   });
 }
 
-// ---------- 5. The small owl in Contact looks at the cursor ----------
-const pupils = document.querySelectorAll(".peek .pupil");
-if (!calm) {
-  addEventListener("pointermove", (event) => {
-    pupils.forEach((pupil) => {
-      const eye = pupil.previousElementSibling.getBoundingClientRect();
-      const x = event.clientX - (eye.left + eye.width / 2);
-      const y = event.clientY - (eye.top + eye.height / 2);
-      const far = Math.hypot(x, y) || 1;
-      const reach = Math.min(16, far / 12);
-      pupil.setAttribute("transform", `translate(${(x / far) * reach} ${(y / far) * reach})`);
-    });
-  }, { passive: true });
-}
-
-// ---------- 6. Load the 3D owl last. If it fails, the picture stays. ----------
+// ---------- 5. Load the 3D owl last. If it fails, the picture stays. ----------
 if (!calm) {
   addEventListener("load", async () => {
     try {
