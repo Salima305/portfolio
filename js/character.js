@@ -18,7 +18,7 @@ layout(location = 3) in vec2 toWork;
 layout(location = 4) in vec2 toSurprised;
 layout(location = 5) in vec2 toHello;
 uniform float amount[6];                            // how much of each picture to show, adds up to 1
-uniform float time, blink, hop, wave, raise[2];
+uniform float time, blink, hop;
 uniform vec2 look;
 uniform vec4 eyes[2];                               // middle of each eye, and its move in "work"
 out vec2 spot[6];
@@ -41,11 +41,13 @@ void main() {
     mixing[i + 1] = amount[i + 1];
   }
 
-  // The arms are too different to bend, so they change over much faster than the face
+  // The shape changes slowly, but the colours change over quickly, so two pictures are hardly
+  // ever seen together. The arms are too different to bend, so they change even faster.
   float sides = smoothstep(320.0, 380.0, point.y) * (1.0 - smoothstep(390.0, 450.0, point.x) + smoothstep(870.0, 930.0, point.x));
+  float speed = mix(3.0, 6.0, clamp(sides, 0.0, 1.0));
   float total = 0.0;
-  for (int i = 0; i < 6; i++) total += pow(max(amount[i], 0.0), 5.0);
-  for (int i = 0; i < 6; i++) mixing[i] = mix(mixing[i], pow(max(amount[i], 0.0), 5.0) / total, sides);
+  for (int i = 0; i < 6; i++) { mixing[i] = pow(max(amount[i], 0.0), speed); total += mixing[i]; }
+  for (int i = 0; i < 6; i++) mixing[i] /= total;
 
   // Blinking: for a moment, only the eyes use the "work" picture, where the lids are down
   for (int e = 0; e < 2; e++) {
@@ -56,27 +58,14 @@ void main() {
     move += b * (moves[2] - eyes[e].zw);
   }
 
-  // The raised hands come up from below, then move around the elbow
-  vec2 p = spot[5];
-  float height = smoothstep(250.0, 320.0, p.y) * (1.0 - smoothstep(560.0, 820.0, p.y));
-  float arm = height * (1.0 - smoothstep(330.0, 410.0, p.x));
-  spot[5] = mix(p, turn(p, vec2(170.0, 900.0), wave), arm) - vec2(0.0, raise[1] * arm);
-  p = spot[4];
-  height = smoothstep(330.0, 400.0, p.y) * (1.0 - smoothstep(560.0, 820.0, p.y));
-  float leftArm = height * (1.0 - smoothstep(300.0, 390.0, p.x));
-  float rightArm = height * smoothstep(900.0, 960.0, p.x);
-  p = mix(p, turn(p, vec2(215.0, 950.0), 0.025 * sin(time * 2.1)), leftArm);
-  p = mix(p, turn(p, vec2(1040.0, 950.0), -0.025 * sin(time * 2.1 + 0.6)), rightArm);
-  spot[4] = p - vec2(0.0, raise[0] * (leftArm + rightArm));
-
   vec2 at = point + move;
 
   // Never quite still: she breathes, and her head moves a little and leans to the cursor
-  float head = (1.0 - smoothstep(400.0, 640.0, point.y)) * smoothstep(340.0, 420.0, point.x) * (1.0 - smoothstep(870.0, 950.0, point.x));
+  float head = (1.0 - smoothstep(400.0, 640.0, point.y)) * smoothstep(385.0, 430.0, point.x) * (1.0 - smoothstep(870.0, 950.0, point.x));
   float body = 1.0 - smoothstep(560.0, 815.0, point.y);
-  float angle = 0.012 * sin(time * 0.8) + 0.03 * look.x;
+  float angle = 0.012 * sin(time * 0.8) + 0.04 * look.x;
   at = mix(at, turn(at, vec2(625.0, 590.0), angle), head);
-  at += head * vec2(7.0 * look.x + 3.0 * sin(time * 0.53), 7.0 * look.y + 2.5 * sin(time * 1.1) - hop);
+  at += head * vec2(11.0 * look.x + 3.0 * sin(time * 0.53), 7.0 * look.y + 2.5 * sin(time * 1.1) - hop);
   at.y -= body * (4.0 + 4.0 * sin(time * 1.55));
 
   gl_Position = vec4(at.x / 627.0 - 1.0, 1.0 - at.y / 627.0, 0.0, 1.0);
@@ -87,14 +76,35 @@ precision highp float;
 in vec2 spot[6];
 in float mixing[6];
 uniform sampler2D pictures[6];
+uniform sampler2D waving;
+uniform float time, wave;
 out vec4 colour;
+
+// Turns a point around the wrist. "part" is 1 on the hand and 0 on the arm.
+vec2 turnHand(vec2 p, vec2 wrist, float angle, float part) {
+  vec2 d = p - wrist;
+  float c = cos(angle * part), s = sin(angle * part);
+  return wrist + vec2(c * d.x - s * d.y, s * d.x + c * d.y);
+}
+
 void main() {
+  // The waving hand is a picture of its own, so the arm and shoulder stay still
+  vec4 hand = texture(waving, turnHand(spot[5], vec2(235.0, 668.0), wave, 1.0) / 1254.0);
+  vec4 hello = hand + (1.0 - hand.a) * texture(pictures[5], spot[5] / 1254.0);
+
+  // Surprised: the open hands move very slightly
+  vec2 q = spot[4];
+  float above = 1.0 - smoothstep(600.0, 690.0, q.y);
+  float sway = 0.015 * sin(time * 2.1);
+  q = turnHand(q, vec2(262.0, 685.0), sway, above * (1.0 - smoothstep(290.0, 330.0, q.x)));
+  q = turnHand(q, vec2(968.0, 685.0), -sway, above * smoothstep(900.0, 940.0, q.x));
+
   colour = mixing[0] * texture(pictures[0], spot[0] / 1254.0)
          + mixing[1] * texture(pictures[1], spot[1] / 1254.0)
          + mixing[2] * texture(pictures[2], spot[2] / 1254.0)
          + mixing[3] * texture(pictures[3], spot[3] / 1254.0)
-         + mixing[4] * texture(pictures[4], spot[4] / 1254.0)
-         + mixing[5] * texture(pictures[5], spot[5] / 1254.0);
+         + mixing[4] * texture(pictures[4], q / 1254.0)
+         + mixing[5] * hello;
 }`;
 
 function makeProgram(gl) {
@@ -158,16 +168,24 @@ function glide(start, speed) {
 }
 
 // images: the six <img> elements in the order of POSES
-export function startCharacter(canvas, images) {
+export async function startCharacter(canvas, images) {
+  // On the canvas, the waving picture is split in two: the body and the hand
+  const [body, hand] = await Promise.all(["body", "hand"].map(async (part) => {
+    const image = new Image();
+    image.src = `img/salima-hello-${part}.webp`;
+    await image.decode();
+    return image;
+  }));
   const gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: true });
   if (!gl) throw new Error("WebGL2 is not available");
   const program = makeProgram(gl);
   const size = sendNet(gl, net);
-  sendPictures(gl, images);
+  sendPictures(gl, [...images.slice(0, 5), body, hand]);
   const place = (name) => gl.getUniformLocation(program, name);
   gl.uniform1iv(place("pictures"), [0, 1, 2, 3, 4, 5]);
+  gl.uniform1i(place("waving"), 6);
   gl.uniform4fv(place("eyes"), net.eyes.flat());
-  const at = Object.fromEntries(["amount", "time", "blink", "hop", "wave", "raise", "look"].map((name) => [name, place(name)]));
+  const at = Object.fromEntries(["amount", "time", "blink", "hop", "wave", "look"].map((name) => [name, place(name)]));
 
   const amounts = POSES.map((pose) => glide(pose === "front" ? 1 : 0, 8));
   const lookX = glide(0, 5), lookY = glide(0, 5);
@@ -203,8 +221,7 @@ export function startCharacter(canvas, images) {
     gl.uniform1f(at.time, time);
     gl.uniform1f(at.blink, blink);
     gl.uniform1f(at.hop, hop);
-    gl.uniform1f(at.wave, 0.09 * Math.sin(time * 7.5) * amounts[5].now);
-    gl.uniform1fv(at.raise, [4, 5].map((i) => 210 * (1 - amounts[i].now)));
+    gl.uniform1f(at.wave, 0.13 * Math.sin(time * 7) + 0.3 * (1 - amounts[5].now));
     gl.uniform2f(at.look, lookX.now, lookY.now);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawElements(gl.TRIANGLES, size, gl.UNSIGNED_SHORT, 0);

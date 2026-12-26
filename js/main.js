@@ -150,14 +150,9 @@ function react(event) {
   follow(x, event.clientY / innerHeight);
 }
 
-// The further the cursor goes to one side, the more she turns
+// Her head leans a little towards the cursor. show() always finishes the turn itself.
 function follow(x, y) {
-  if (!character) return;
-  character.look(x * 2 - 1, y * 2 - 1);
-  if (place !== "left" && place !== "right") return;
-  const part = Math.min(1, Math.max(0, (Math.abs(x - 0.5) - 0.12) / 0.16));
-  const turn = part * part * (3 - 2 * part);
-  character.show({ front: 1 - turn, [place]: turn });
+  character?.look(x * 2 - 1, y * 2 - 1);
 }
 
 function greet() {
@@ -186,7 +181,7 @@ addEventListener("load", async () => {
       const order = ["front", "left", "right", "work", "surprised", "hello"];
       const box = document.querySelector(".poses");
       const canvas = box.querySelector("canvas");
-      character = startCharacter(canvas, order.map((pose) => pictures.find((picture) => picture.dataset.pose === pose)));
+      character = await startCharacter(canvas, order.map((pose) => pictures.find((picture) => picture.dataset.pose === pose)));
       box.classList.add("moving");
       canvas.addEventListener("webglcontextlost", () => {      // the graphics stopped: go back to pictures
         character = undefined;
