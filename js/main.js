@@ -53,7 +53,22 @@ if (!calm && "IntersectionObserver" in window) {
   });
 }
 
-// ---------- 4. Copy the email address ----------
+// ---------- 4. Tilt a project card towards the cursor ----------
+if (!calm && matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".work").forEach((card) => {
+    let box;
+    card.addEventListener("pointerenter", () => { box = card.getBoundingClientRect(); });
+    card.addEventListener("pointermove", (event) => {
+      if (!box) return;
+      const x = (event.clientX - box.left) / box.width - 0.5;   // -0.5 is left, 0.5 is right
+      const y = (event.clientY - box.top) / box.height - 0.5;   // -0.5 is top, 0.5 is bottom
+      card.style.setProperty("--tilt-y", `${(x * 9).toFixed(1)}deg`);
+      card.style.setProperty("--tilt-x", `${(y * -7).toFixed(1)}deg`);
+    });
+  });
+}
+
+// ---------- 5. Copy the email address ----------
 const copy = document.querySelector("#copy");
 if (navigator.clipboard) {
   copy.hidden = false;
@@ -68,7 +83,7 @@ if (navigator.clipboard) {
   });
 }
 
-// ---------- 5. Load the 3D character last. If it fails, the picture stays. ----------
+// ---------- 6. Load the 3D character last. If it fails, the picture stays. ----------
 if (!calm) {
   addEventListener("load", async () => {
     try {
